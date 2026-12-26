@@ -226,8 +226,14 @@ static int msm_ext_disp_audio_type_get(struct snd_kcontrol *kcontrol,
 
 	if (!codec_data->ext_disp_ops.cable_status ||
 	    !codec_data->ext_disp_ops.get_intf_id || rc) {
-		dev_err_ratelimited(component->dev, "%s: cable_status() or get_intf_id is NULL\n",
-			__func__);
+		if (rc == -ENODEV)
+			dev_dbg_ratelimited(component->dev,
+				"%s: cable_status() or get_intf_id is NULL\n",
+				__func__);
+		else
+			dev_err_ratelimited(component->dev,
+				"%s: cable_status() or get_intf_id is NULL\n",
+				__func__);
 		rc = -EINVAL;
 		goto cable_err;
 	}
