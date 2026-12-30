@@ -5455,13 +5455,13 @@ static int haptics_probe(struct platform_device *pdev)
 	rc = devm_request_threaded_irq(chip->dev, chip->fifo_empty_irq,
 			NULL, fifo_empty_irq_handler,
 			IRQF_ONESHOT, "fifo-empty", chip);
-	dev_err(chip->dev, "request fifo-empty IRQ success, rc=%d\n",
-			rc);
 	if (rc < 0) {
 		dev_err(chip->dev, "request fifo-empty IRQ failed, rc=%d\n",
 				rc);
 		return rc;
 	}
+	dev_dbg(chip->dev, "request fifo-empty IRQ success, rc=%d\n",
+			rc);
 
 	mutex_init(&chip->play.lock);
 	disable_irq_nosync(chip->fifo_empty_irq);
